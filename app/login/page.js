@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { loginUser } from "@/services/auth";    
+import Link from "next/link";
 
 export default function LoginPage() {
     const [email, setEmail] = useState("");
@@ -24,58 +25,132 @@ export default function LoginPage() {
         } else {
             setError(result.error);
         }
+
         setLoading(false);
     };
 
     return (
-        <div style={{ maxWidth: "800px", margin: "50px auto", padding: "20px", border: "5px solid #f0b3b3", borderRadius: "5px", backgroundColor: "#fff0f0", fontFamily: 'Arial, sans-serif', alignItems: 'center' }}>
-            <h2 style={{ textAlign: "center" }}>Login</h2>  
-            <form onSubmit={handleSubmit} style={{ display: "flex", flexDirection: "column" }}>
-                <label htmlFor="email">Email:</label>
-                <input
-                    type="email"
-                    name="email"
-                    placeholder="Email"
-                    value={email}
-                    onChange={(e) => setEmail(e.target.value)}
-                    required
-                    style={{
-                        width: '400px',
-                        padding: '8px',
-                        border: '2px solid #e47d7dee',
-                        borderRadius: '6px' 
-                    }}
-                />
-                <label htmlFor="password">Password:</label>
-                <input
-                    type="password"
-                    name="password"
-                    placeholder="Password"
-                    value={password}
-                    onChange={(e) => setPassword(e.target.value)}
-                    required
-                    style={{
-                        width: '100%',
-                        padding: '8px',
-                        border: '2px solid #e47d7dee',
-                        borderRadius: '6px' 
-                    }}
-                />
-                {error && <p style={{ color: "red" }}>{error}</p>}
+        <div style={styles.center}>
+            <div style={styles.card}>
+                <h2 style={styles.title}>🔐 Login</h2>
 
-                <button type="submit" disabled={loading} 
-                style={{color: 'white', border: 'none', padding: '10px 20px', borderRadius: '5px', cursor: 'pointer', backgroundColor: loading ? '#ccc' : '#008000', margin: '10px' }}>
+                <form onSubmit={handleSubmit} style={styles.form}>
 
-                    {loading ? "Logging in..." : "Login"}
+                    <input
+                        type="email"
+                        placeholder="Email Address"
+                        value={email}
+                        onChange={(e) => setEmail(e.target.value)}
+                        required
+                        style={styles.input}
+                    />
 
-                </button>
-            </form>
+                    <input
+                        type="password"
+                        placeholder="Password"
+                        value={password}
+                        onChange={(e) => setPassword(e.target.value)}
+                        required
+                        style={styles.input}
+                    />
 
-            <p style={{ textAlign: "center", marginTop: "20px" }}>
-                Don&#39;t have an account? <a href="/register" style={{color: 'green'}}>Register here</a>
-            </p>
+                    {error && (
+                        <div style={styles.error}>
+                            ❌ {error}
+                        </div>
+                    )}
 
+                    <button
+                        type="submit"
+                        disabled={loading}
+                        style={{
+                            ...styles.primaryBtn,
+                            background: loading ? "#777" : "#4CAF50"
+                        }}
+                    >
+                        {loading ? "Logging in..." : "Login"}
+                    </button>
+
+                </form>
+
+                <p style={styles.footer}>
+                    Don’t have an account?{" "}
+                    <Link href="/register" style={styles.link}>
+                        Register
+                    </Link>
+                </p>
+            </div>
         </div>
     );
-
 }
+
+/* ================= STYLES ================= */
+
+const styles = {
+    center: {
+        minHeight: "100vh",
+        display: "flex",
+        justifyContent: "center",
+        alignItems: "center",
+        background: "#121212",
+        fontFamily: "Arial",
+        color: "#fff"
+    },
+
+    card: {
+        width: "100%",
+        maxWidth: "400px",
+        background: "#1e1e1e",
+        padding: "30px",
+        borderRadius: "12px",
+        boxShadow: "0 8px 20px rgba(0,0,0,0.4)"
+    },
+
+    title: {
+        textAlign: "center",
+        marginBottom: "20px"
+    },
+
+    form: {
+        display: "flex",
+        flexDirection: "column",
+        gap: "12px"
+    },
+
+    input: {
+        padding: "10px",
+        borderRadius: "6px",
+        border: "1px solid #444",
+        background: "#121212",
+        color: "#fff",
+        outline: "none"
+    },
+
+    primaryBtn: {
+        padding: "10px",
+        borderRadius: "6px",
+        border: "none",
+        color: "#fff",
+        cursor: "pointer",
+        marginTop: "10px"
+    },
+
+    error: {
+        background: "#ff4d4d",
+        padding: "10px",
+        borderRadius: "6px",
+        fontSize: "14px"
+    },
+
+    footer: {
+        textAlign: "center",
+        marginTop: "15px",
+        fontSize: "14px",
+        color: "#aaa"
+    },
+
+    link: {
+        color: "#4CAF50",
+        textDecoration: "none"
+    }
+};

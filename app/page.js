@@ -1,25 +1,22 @@
 'use client'
 
 import { useState, useEffect } from "react";
+import Link from "next/link";
 import { getCurrentUser, logoutUser } from "@/services/auth";
-
 
 export default function Home() {
     const [user, setUser] = useState(null);
     const [loading, setLoading] = useState(true);
 
-    
-
     useEffect(() => {
-      const checkUser = async () => {
-      const result = await getCurrentUser();
-      if (result.success) {
-          setUser(result.user);
-      } 
-
-      setLoading(false);
-    };
-      checkUser();
+        const checkUser = async () => {
+            const result = await getCurrentUser();
+            if (result.success) {
+                setUser(result.user);
+            }
+            setLoading(false);
+        };
+        checkUser();
     }, []);
 
     const handleLogout = async () => {
@@ -27,42 +24,132 @@ export default function Home() {
         setUser(null);
     };
 
- 
+    /* ================= UI ================= */
+
     return (
-        <div style={{ textAlign: "center", marginTop: "50px" }}>
-            <h1>Welcome to Hawasummaa</h1>
-            {loading ? (
-                <p>Loading...</p>
-            ) : user ? (
-                <div>
-                    <h2 style={{ color: 'green' }}>You are logged in!</h2>
-                    <p>Hello, {user.name}!</p>
-                    <p style={{ color: 'blue' }}>Your email: {user.email}</p>
-                    <p style={{ color: 'blue' }}>Your user ID: {user.id}</p>
+        <div style={styles.container}>
 
+            <div style={styles.card}>
+                <h1 style={styles.title}>🚀 Hawasummaa</h1>
+                <h2>Welcome to Hawasummaa</h2>
 
-                    <button onClick={handleLogout} style={{color: 'white', border: 'none', padding: '10px 20px', borderRadius: '5px', cursor: 'pointer', backgroundColor: '#008000' }}>
-                        Logout
-                    </button>
+                {loading ? (
+                    <p>⏳ Loading...</p>
+                ) : user ? (
+                    <>
+                        <h2 style={styles.success}>✅ Logged in</h2>
 
-                </div>
+                        <div style={styles.userBox}>
+                            <p><strong>Name:</strong> {user.name}</p>
+                            <p><strong>Email:</strong> {user.email}</p>
+                            <p><strong>ID:</strong> {user.id}</p>
+                        </div>
 
-            ) : (
+                        {/* Actions */}
+                        <div style={styles.actions}>
+                            <Link href="/posts" style={styles.primaryBtn}>
+                                📝 View Posts
+                            </Link>                            
+                        </div>
 
-                <div style={{ border: "5px solid #7ffa0c", borderRadius: "5px", backgroundColor: "#fff0f0", display: 'inline-block', padding: '20px' }}>
-                      <p>Please log in to access more features.</p>                   
-                      <h3>Login with Appwrite</h3>
-                      <a href="/login" style={{color: 'green'}}>
-                        Login
-                      </a>
-                      <h3> Register with Appwrite</h3>
-                      <a href="/register" style={{color: 'green'}}>
-                        Register
-                      </a>  
+                        <button onClick={handleLogout} style={styles.logoutBtn}>
+                            Logout
+                        </button>
+                    </>
+                ) : (
+                    <>
+                        <p style={{ color: "#aaa" }}>
+                            Please login to continue
+                        </p>
 
-                  </div>
-  
-              )}
+                        <div style={styles.actions}>
+                            <Link href="/login" style={styles.primaryBtn}>
+                                🔐 Login
+                            </Link>
+
+                            <Link href="/register" style={styles.secondaryBtn}>
+                                🆕 Register
+                            </Link>
+                        </div>
+                    </>
+                )}
+            </div>
+
         </div>
     );
 }
+
+/* ================= STYLES ================= */
+
+const styles = {
+    container: {
+        minHeight: "100vh",
+        display: "flex",
+        justifyContent: "center",
+        alignItems: "center",
+        background: "#121212",
+        fontFamily: "Arial",
+        color: "#fff"
+    },
+
+    card: {
+        background: "#1e1e1e",
+        padding: "40px",
+        borderRadius: "12px",
+        width: "100%",
+        maxWidth: "500px",
+        textAlign: "center",
+        boxShadow: "0 8px 20px rgba(0,0,0,0.4)"
+    },
+
+    title: {
+        marginBottom: "20px"
+    },
+
+    success: {
+        color: "#4CAF50",
+        marginBottom: "10px"
+    },
+
+    userBox: {
+        background: "#2a2a2a",
+        padding: "15px",
+        borderRadius: "8px",
+        marginBottom: "20px",
+        textAlign: "left",
+        fontSize: "14px"
+    },
+
+    actions: {
+        display: "flex",
+        justifyContent: "center",
+        gap: "15px",
+        marginBottom: "20px",
+        flexWrap: "wrap"
+    },
+
+    primaryBtn: {
+        background: "#4CAF50",
+        color: "#fff",
+        padding: "10px 20px",
+        borderRadius: "6px",
+        textDecoration: "none"
+    },
+
+    secondaryBtn: {
+        border: "1px solid #4CAF50",
+        color: "#4CAF50",
+        padding: "10px 20px",
+        borderRadius: "6px",
+        textDecoration: "none"
+    },
+
+    logoutBtn: {
+        background: "#ff4d4d",
+        color: "#fff",
+        border: "none",
+        padding: "10px 20px",
+        borderRadius: "6px",
+        cursor: "pointer"
+    }
+};
